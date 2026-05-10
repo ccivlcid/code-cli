@@ -1,0 +1,11 @@
+# Project-wide clippy configuration.
+# Hard rules (deny) on production code panics belong in per-crate `#![deny(...)]`
+# attributes once introduced. This file pins thresholds; it does not blanket-ban
+# stdlib methods, since several crates legitimately use std::env::set_var/remove_var
+# inside #[cfg(test)] blocks for oauth/env-var test harnesses.
+
+# Cognitive complexity warning threshold (default 25).
+cognitive-complexity-threshold = 30
+
+# Treat enum variant prefixes as duplication only when 4+ variants share them.
+enum-variant-name-threshold = 4

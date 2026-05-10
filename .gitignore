@@ -1,0 +1,18 @@
+/target
+.omc/
+*.png
+.claude/settings.json
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+/artifacts
+.vscode/
+/spike/
+.code-cli/index/
+/evals/results/
+/.code-cli-quality.log
+
+# Vendored PWA bundle: must stay tracked so cargo install / git clone users
+# have a working /pen-edit out of the box. The blanket *.png rule above would
+# otherwise drop the favicon / apple-touch-icon / pwa-*.png assets.
+!npm/pen-pwa/**
+

@@ -1,0 +1,16 @@
+# .code-cli/project.toml
+# 프로젝트별 설정. 모든 항목 선택사항.
+
+# name = "my-project"
+# system_prompt = """
+# 이 프로젝트의 컨벤션이나 컨텍스트.
+# """
+# disabled_tools = []
+# auto_approve_tools = []
+# max_turns = 50
+# model = "claude-sonnet-4-6"
+# language = "ko"
+
+[aliases]
+# test = "run cargo test --workspace"
+# build = "run cargo build --release"

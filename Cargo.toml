@@ -1,0 +1,163 @@
+[workspace]
+members = [
+    "crates/code-cli-core",
+    "crates/code-cli-provider",
+    "crates/code-cli-tools",
+    "crates/code-cli-tui",
+    "crates/code-cli-server",
+    "crates/code-cli-mcp",
+    "crates/code-cli-index",
+    "crates/code-cli-pen-server",
+    "crates/code-cli-pen-shell",
+]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+authors = ["code-cli contributors"]
+license = "MIT"
+
+[workspace.dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+futures = "0.3"
+async-stream = "0.3"
+async-trait = "0.1"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+
+# HTTP
+reqwest = { version = "0.12", features = ["json", "stream"] }
+eventsource-stream = "0.2"
+
+# Web server
+axum = { version = "0.8", features = ["ws"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors"] }
+tokio-tungstenite = "0.26"
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# TUI
+ratatui = "0.29"
+crossterm = "0.28"
+unicode-width = "0.2"
+unicode-segmentation = "1"
+
+# Error handling
+anyhow = "1"
+thiserror = "2"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# File operations
+globset = "0.4"
+walkdir = "2"
+similar = "2"
+grep-regex = "0.1"
+grep-searcher = "0.1"
+
+# Markdown + Syntax highlighting
+pulldown-cmark = "0.12"
+syntect = { version = "5", default-features = false, features = ["default-fancy"] }
+
+# Utils
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "6"
+toml = "0.8"
+base64 = "0.22"
+arboard = { version = "3", default-features = false, features = ["image-data"] }
+png = "0.17"
+# Cryptographic hash for code-cli-index shard filenames and content fingerprints.
+# Replaces FNV-1a 64-bit (~0.5% birthday collision at 10k files); blake3 is
+# 256-bit so collisions are infeasible and SIMD-accelerated so the per-file
+# cost stays comparable.
+blake3 = "1"
+
+# tree-sitter parsers for code-cli-index code-symbol extraction.
+# Replaces the regex-based parser with a CST walk so generics, attributes,
+# block comments, and macros stop confusing the symbol passes. JSP keeps
+# the existing regex parser (no published tree-sitter grammar).
+tree-sitter = "0.26"
+tree-sitter-rust = "0.24"
+tree-sitter-typescript = "0.23"
+tree-sitter-python = "0.25"
+tree-sitter-go = "0.25"
+tree-sitter-java = "0.23"
+tree-sitter-xml = "0.7"
+
+# PWA bundling (code-cli-pen-server)
+# `interpolate-folder-path` lets `#[folder = "$OUT_DIR/..."]` expand at
+# derive time so the build.rs-generated bundle is what gets embedded.
+rust-embed = { version = "8", features = ["interpolate-folder-path"] }
+mime_guess = "2"
+brotli = "7"
+
+# Internal crates
+code-cli-core = { path = "crates/code-cli-core" }
+code-cli-provider = { path = "crates/code-cli-provider" }
+code-cli-tools = { path = "crates/code-cli-tools" }
+code-cli-tui = { path = "crates/code-cli-tui" }
+code-cli-server = { path = "crates/code-cli-server" }
+code-cli-mcp = { path = "crates/code-cli-mcp" }
+code-cli-index = { path = "crates/code-cli-index" }
+code-cli-pen-server = { path = "crates/code-cli-pen-server" }
+code-cli-pen-shell = { path = "crates/code-cli-pen-shell" }
+
+[package]
+name = "code-cli"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = []
+# Pulls in `code-cli-pen-shell` (Tauri webview) and turns on the marker
+# feature in `code-cli-tools` so `dashboard::open_dashboard` will try the
+# webview path. Per docs/PEN_TAURI_PLAN.md §9 Q3 default = OFF; release
+# artifacts in `npm/code-cli/prebuilt/*` build with `--features tauri`.
+tauri = ["code-cli-tools/tauri", "dep:code-cli-pen-shell"]
+
+[dependencies]
+code-cli-core = { workspace = true }
+code-cli-provider = { workspace = true }
+code-cli-tools = { workspace = true }
+code-cli-tui = { workspace = true }
+code-cli-server = { workspace = true }
+code-cli-mcp = { workspace = true }
+code-cli-index = { workspace = true }
+code-cli-pen-server = { workspace = true }
+code-cli-pen-shell = { workspace = true, optional = true }
+async-trait = { workspace = true }
+tokio = { workspace = true }
+clap = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+serde_json = { workspace = true }
+futures = { workspace = true }
+dirs = { workspace = true }
+toml = { workspace = true }
+serde = { workspace = true }
+uuid = { workspace = true }
+base64 = { workspace = true }
+
+# Windows manifest is required when --features tauri is on so the binary
+# binds to comctl32 v6 (Common-Controls 6.0.0.0). Without it the loader
+# resolves comctl32.dll to the v5 in System32, which lacks
+# `TaskDialogIndirect` — Tauri/wry import it transitively, and the missing
+# entry point causes STATUS_ENTRYPOINT_NOT_FOUND at process startup before
+# any Rust code runs. `tauri-build` only embeds the manifest into binaries
+# that live in a Tauri app crate (e.g. code-cli-pen-shell's spike binary), so
+# the workspace-root code-cli bin needs its own.
+[target.'cfg(windows)'.build-dependencies]
+embed-manifest = "1"

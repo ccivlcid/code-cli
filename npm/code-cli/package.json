@@ -1,0 +1,17 @@
+{
+  "name": "code-cli",
+  "version": "0.1.0",
+  "description": "Installer and updater for the native code-cli coding agent.",
+  "license": "MIT",
+  "bin": {
+    "code-cli": "./bin/code-cli.js"
+  },
+  "files": [
+    "bin/",
+    "prebuilt/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

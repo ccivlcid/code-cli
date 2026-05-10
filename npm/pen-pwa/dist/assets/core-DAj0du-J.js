@@ -1,0 +1,1 @@
+import{i as e}from"./core-DvP7TsGo.js";export{e as invoke};

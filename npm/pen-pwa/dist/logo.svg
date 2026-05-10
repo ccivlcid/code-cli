@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="HaiferPencil logo">
+  <title>HaiferPencil</title>
+  <rect width="192" height="192" rx="40" fill="#1e1e1e"/>
+  <g stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M54 138 L122 70"/>
+    <path d="M40 152 L54 138 L68 124"/>
+    <path d="M122 70 L138 86"/>
+  </g>
+  <path d="M40 152 L54 138 L52 144 Z" fill="#ffffff"/>
+  <g transform="translate(146 46)" fill="#f47d31">
+    <path d="M0 -14 L4 -4 L14 0 L4 4 L0 14 L-4 4 L-14 0 L-4 -4 Z"/>
+  </g>
+</svg>

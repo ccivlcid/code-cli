@@ -1,0 +1,31 @@
+[package]
+name = "code-cli-pen-shell"
+version.workspace = true
+edition.workspace = true
+description = "Tauri webview shell for the pen dashboard"
+
+[lib]
+name = "code_cli_pen_shell"
+crate-type = ["lib"]
+
+[[bin]]
+name = "code-cli-pen-shell-test"
+path = "src/bin/spike.rs"
+
+[dependencies]
+tauri = { version = "2", features = [] }
+# Native menu's File submenu (Open / Save / Export) goes through the
+# upstream pen-pwa PWA's `@tauri-apps/plugin-dialog` +
+# `@tauri-apps/plugin-fs` calls (see `composables/use-menu.ts:41-42`).
+# Tauri 2's ACL denies any IPC command whose plugin is not registered
+# Rust-side AND not whitelisted in `capabilities/default.json`, so
+# without these the dashboard surfaces "Command plugin:dialog|open
+# not allowed by ACL".
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }

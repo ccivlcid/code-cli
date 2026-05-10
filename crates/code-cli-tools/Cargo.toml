@@ -1,0 +1,38 @@
+[package]
+name = "code-cli-tools"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+code-cli-provider = { workspace = true }
+code-cli-index = { workspace = true }
+code-cli-pen-server = { workspace = true }
+tokio = { workspace = true }
+futures = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+globset = { workspace = true }
+walkdir = { workspace = true }
+similar = { workspace = true }
+grep-regex = { workspace = true }
+grep-searcher = { workspace = true }
+uuid = { workspace = true }
+reqwest = { workspace = true }
+code-cli-mcp = { workspace = true }
+regex = "1"
+
+[features]
+default = []
+# Marker feature: gates `dashboard::open_dashboard` to attempt the Tauri
+# webview path (subprocess `current_exe pen-shell`). code-cli-tools itself
+# does not depend on Tauri — the code-cli binary's `tauri` feature pulls
+# `code-cli-pen-shell` and propagates this marker so the launch path is only
+# compiled when there is actually a `pen-shell` subcommand to invoke.
+tauri = []
+
+[dev-dependencies]
+tempfile = "3"

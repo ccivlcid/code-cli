@@ -1,0 +1,43 @@
+name: File size budget
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  file-size:
+    name: AGENTS.md compliance / .rs file size
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check file-size budget (warn >500, fail >800)
+        shell: bash
+        run: |
+          set -euo pipefail
+          # AGENTS.md: warn at 500 LOC, fail at 800 LOC.
+          # `git ls-files` is the canonical source — only tracked files count.
+          warn_threshold=500
+          fail_threshold=800
+          warn_count=0
+          fail_count=0
+          while IFS= read -r f; do
+            lines=$(wc -l < "$f")
+            if   [ "$lines" -gt "$fail_threshold" ]; then
+              printf '::error file=%s::%s lines exceeds hard cap of %s\n' "$f" "$lines" "$fail_threshold"
+              fail_count=$((fail_count + 1))
+            elif [ "$lines" -gt "$warn_threshold" ]; then
+              printf '::warning file=%s::%s lines exceeds soft cap of %s — consider splitting\n' "$f" "$lines" "$warn_threshold"
+              warn_count=$((warn_count + 1))
+            fi
+          done < <(git ls-files '*.rs')
+          echo "----"
+          echo "Files >$warn_threshold LOC: $warn_count"
+          echo "Files >$fail_threshold LOC: $fail_count"
+          if [ "$fail_count" -gt 0 ]; then
+            echo "::error ::$fail_count file(s) exceed $fail_threshold LOC. Split them."
+            exit 1
+          fi

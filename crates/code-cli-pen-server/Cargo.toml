@@ -1,0 +1,42 @@
+[package]
+name = "code-cli-pen-server"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+tokio = { workspace = true }
+axum = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+futures = { workspace = true }
+async-stream = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+uuid = { workspace = true }
+rust-embed = { workspace = true }
+mime_guess = { workspace = true }
+# Server-side guard that rejects backend code (Java/JSP/SQL) embedded in
+# `render()` JSX payloads — see `render_guard.rs`. The patterns are
+# compiled once via `once_cell::sync::Lazy`; checking is a cheap regex
+# pass over every JSX arg headed for the dashboard. Without this guard
+# the prompt's "Frontend design only" rule was the sole defense and
+# weaker models occasionally slipped Java imports or SQL into the canvas.
+regex = "1"
+once_cell = "1"
+# Used by `api::save_png` to decode `export_image` base64 payloads server-side
+# so the model never has to shell out to platform-specific decoders.
+base64 = { workspace = true }
+
+[build-dependencies]
+brotli = { workspace = true }
+walkdir = { workspace = true }
+
+[dev-dependencies]
+reqwest = { workspace = true }
+tokio-tungstenite = { workspace = true }
+eventsource-stream = { workspace = true }
+tempfile = "3"

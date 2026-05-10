@@ -1,0 +1,1 @@
+import{Et as e,S as t,_ as n,g as r,xt as i,z as a}from"./vue.runtime.esm-bundler-xbvXCzoe.js";import{Dn as o,X as s}from"./composables-uaoWN2TP-D63kFHaM.js";var c={key:0,"data-stream-markdown":`caret`},l=t({__name:`caret`,setup(t){let{enableCaret:o,caret:l}=s();return(t,s)=>i(o)?(a(),n(`span`,c,e(i(l)),1)):r(`v-if`,!0)}}),u=o({default:()=>d}),d=l;export{u as n,d as t};

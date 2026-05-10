@@ -1,0 +1,1 @@
+import{i as e}from"./tabs-C3fUhqXY.js";export{e as createTab};

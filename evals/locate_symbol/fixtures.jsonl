@@ -1,0 +1,7 @@
+{"id":"core_turn_loop","query":"run_turn_loop","expected_name":"run_turn_loop","expected_kind":"Fn","expected_file":"crates/hfc-core/src/query.rs","expected_line":185,"limit":20}
+{"id":"tool_trait","query":"Tool","expected_name":"Tool","expected_kind":"Trait","expected_file":"crates/hfc-tools/src/traits.rs","expected_line":379,"limit":20}
+{"id":"provider_trait","query":"LlmProvider","expected_name":"LlmProvider","expected_kind":"Trait","expected_file":"crates/hfc-provider/src/traits.rs","expected_line":12,"limit":20}
+{"id":"graph_impl","query":"Graph","expected_name":"Graph","expected_kind":"Impl","expected_file":"crates/hfc-index/src/graph.rs","expected_line":64,"limit":20}
+{"id":"directed_graph_traversal","query":"bfs_one_hop_directed","expected_name":"bfs_one_hop_directed","expected_kind":"Fn","expected_file":"crates/hfc-index/src/graph.rs","expected_line":293,"limit":20}
+{"id":"graph_query_tool_impl","query":"GraphQueryTool","expected_name":"GraphQueryTool","expected_kind":"Impl","expected_file":"crates/hfc-tools/src/graph_query.rs","expected_line":62,"limit":20}
+{"id":"engine_submit_inner","query":"submit_with_content_inner","expected_name":"submit_with_content_inner","expected_kind":"Fn","expected_file":"crates/hfc-core/src/engine/submit.rs","expected_line":63,"limit":20}
